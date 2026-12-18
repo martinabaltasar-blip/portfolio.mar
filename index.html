@@ -151,6 +151,26 @@ header.top a.li{pointer-events:auto;text-decoration:none;color:#fff!important;ba
 .card .rec a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .shot.cert{margin-bottom:16px;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .shot.cert img{display:block;width:100%}
+
+/* v13 editorial grid for shade cards */
+.sheet .card{width:min(1060px,100%)!important}
+.card .txt{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,1.8vw,24px);padding:clamp(28px,4vw,56px) clamp(22px,5vw,72px) clamp(26px,3vw,40px) clamp(22px,4vw,56px)!important}
+.card .txt>*{grid-column:1/-1}
+.card .txt .kick{grid-column:1/10;display:flex;align-items:center;gap:14px;font-size:12px!important;letter-spacing:.22em!important}
+.card .txt .kick:after{content:"";flex:1;height:1px;background:currentColor;opacity:.4}
+.card .txt h2{grid-column:1/11;font-family:"Playfair Display",serif!important;font-weight:800!important;font-size:clamp(40px,6.4vw,84px)!important;line-height:.95!important;letter-spacing:-.03em!important;margin:18px 0 28px!important;text-wrap:balance}
+.card #body{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:inherit;align-items:start}
+.card #body>*{grid-column:1/12}
+.card #body>p:first-child{grid-column:1/9;font-size:clamp(18px,1.7vw,22px)!important;line-height:1.5;font-weight:500}
+.card #body>ul{grid-column:1/12;columns:2;column-gap:clamp(20px,3vw,44px);margin-top:22px!important}
+.card #body>ul li{break-inside:avoid}
+.card #body>.rec{grid-column:1/9}
+.card #body>.pic,.card #body>.gal,.card #body>.shot{grid-column:1/12;margin-top:22px}
+.card #body>.traits{grid-column:1/12}
+.card .side{position:absolute;right:clamp(4px,1.2vw,16px);top:120px;writing-mode:vertical-rl;font-family:"Playfair Display",serif;font-weight:800;font-size:clamp(44px,6vw,84px);line-height:1;letter-spacing:-.02em;text-transform:lowercase;opacity:.16;pointer-events:none;white-space:nowrap;color:currentColor}
+.card .star-acc{position:absolute;right:clamp(64px,8vw,110px);top:clamp(24px,3vw,40px);font-size:28px;opacity:.85;pointer-events:none}
+.card .pairs,.card .nav{grid-column:1/12}
+@media(max-width:720px){.card #body>*,.card #body>p:first-child,.card #body>.rec,.card .txt .kick,.card .txt h2{grid-column:1/-1}.card #body>ul{columns:1}.card .side{display:none}.card .star-acc{display:none}}
 /* v11 title + shelf items */
 .titlecard{top:7vh!important}
 .titlecard .tk{font-family:"Inter",system-ui,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.32em;font-size:clamp(11px,1.3vw,15px);color:#8b182d;text-shadow:0 1px 10px rgba(255,245,242,.9)}
@@ -294,6 +314,7 @@ header.top .mono:first-child{font-family:"Bodoni Moda",serif;letter-spacing:.18e
   <article class="card" id="card">
     <div class="txt">
       <button class="close" id="close" aria-label="Close">×</button>
+      <div class="side" id="side" aria-hidden="true"></div><div class="star-acc" aria-hidden="true">✦</div>
       <div class="mono kick" id="kick"></div>
       <h2 id="ttl"></h2>
       <div id="body"></div>
@@ -373,7 +394,7 @@ $('pans').innerHTML=order.map((id,i)=>{const s=by[id];const t=TEX[id];return `<b
 let cur=null;
 const open=id=>{const s=by[id];cur=id;const i=order.indexOf(id);
  const card=$('card');card.style.setProperty('--shade',s.col);card.classList.toggle('lightshade',['hello','certified'].includes(s.id));card.dataset.tex=TEX[s.id];
- $('kick').innerHTML=s.name+' &nbsp;·&nbsp; '+s.kick;$('ttl').innerHTML=s.title;$('body').innerHTML=s.body;
+ $('side').textContent=s.name;$('kick').innerHTML=s.name+' &nbsp;·&nbsp; '+s.kick;$('ttl').innerHTML=s.title;$('body').innerHTML=s.body;
  $('pairs').innerHTML=s.pairs.map(p=>`<button class="chip" data-go="${p}"><i style="background:${by[p].col}"></i>${by[p].name}</button>`).join('');
  $('prev').style.visibility=i?'visible':'hidden';$('next').textContent=i===order.length-1?'Close the palette ✦':'Next: '+by[order[i+1]].name+' →';
  document.querySelectorAll('.pan').forEach(b=>{if(b.dataset.id===id)b.classList.add('pressed')});
